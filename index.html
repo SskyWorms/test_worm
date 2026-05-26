@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Website</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="bg-decor" aria-hidden="true">
+      <svg class="bg-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#bfe9ff" />
+            <stop offset="50%" stop-color="#eaf6ff" />
+            <stop offset="100%" stop-color="#ffffff" />
+          </linearGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="35" result="b"/>
+            <feBlend in="SourceGraphic" in2="b" />
+          </filter>
+        </defs>
+
+        <rect width="1200" height="800" fill="url(#skyGrad)" />
+
+        <!-- soft clouds -->
+        <g filter="url(#soft)" fill="#ffffff" opacity="0.95">
+          <ellipse cx="220" cy="200" rx="180" ry="70" />
+          <ellipse cx="420" cy="160" rx="220" ry="80" />
+          <ellipse cx="950" cy="140" rx="160" ry="60" />
+          <ellipse cx="780" cy="240" rx="260" ry="90" />
+        </g>
+
+        <!-- dotted world-like motif (subtle) -->
+        <g opacity="0.12" fill="#0b6fb8">
+          <!-- repeat small circles in a soft grid to imply a dotted map -->
+          <g>
+            <!-- generate a block of dots with some spacing -->
+            <!-- using explicit circles for wide compatibility -->
+            <!-- left cluster -->
+            <g transform="translate(180,420)">
+              <circle cx="0" cy="0" r="2.5" />
+              <circle cx="18" cy="0" r="2.5" />
+              <circle cx="36" cy="0" r="2.5" />
+              <circle cx="0" cy="18" r="2.5" />
+              <circle cx="18" cy="18" r="2.5" />
+              <circle cx="36" cy="18" r="2.5" />
+            </g>
+            <!-- center cluster -->
+            <g transform="translate(520,470)">
+              <circle cx="0" cy="0" r="2.5" />
+              <circle cx="18" cy="0" r="2.5" />
+              <circle cx="36" cy="0" r="2.5" />
+              <circle cx="54" cy="0" r="2.5" />
+              <circle cx="0" cy="18" r="2.5" />
+              <circle cx="18" cy="18" r="2.5" />
+              <circle cx="36" cy="18" r="2.5" />
+              <circle cx="54" cy="18" r="2.5" />
+            </g>
+            <!-- right cluster -->
+            <g transform="translate(900,520)">
+              <circle cx="0" cy="0" r="2.5" />
+              <circle cx="18" cy="0" r="2.5" />
+              <circle cx="36" cy="0" r="2.5" />
+              <circle cx="0" cy="18" r="2.5" />
+              <circle cx="18" cy="18" r="2.5" />
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- floating icon placeholders (styled/animated via CSS) -->
+      <div class="float-icon" style="--x:12%;--y:18%;--size:72px;">💰</div>
+      <div class="float-icon" style="--x:78%;--y:16%;--size:64px;">💱</div>
+      <div class="float-icon" style="--x:62%;--y:60%;--size:56px;">🔁</div>
+      <div class="float-icon" style="--x:28%;--y:68%;--size:60px;">🌐</div>
+    </div>
+    <header>
+      <h1>Simple Q&amp;A</h1>
+      <p class="lead">A minimal question-and-answer starter — edit questions below.</p>
+    </header>
+
+    <main>
+      <section class="qa-hero">
+        <div class="qa-controls">
+          <input id="search" type="search" placeholder="Search questions or tags" aria-label="Search questions">
+          <button id="askBtn">Ask a question</button>
+        </div>
+      </section>
+
+      <section id="questions" class="qa-list">
+        <!-- Imported Q&A from q&a.txt (tags removed) -->
+        <article class="question-card" data-title="What is the difference between Merchant and Partner?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">What is the difference between Merchant and Partner?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Merchant uses Holdstation’s provided interface or website to create and manage orders. Partner integrates directly with Holdstation APIs into their own platform and manages their own user experience.</p>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="Who performs user KYC?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">Who performs user KYC?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Merchant or Partner is responsible for performing user onboarding and KYC before creating orders through Holdstation.</p>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="Who communicates with end users?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">Who communicates with end users?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Merchant / Partner remains the primary point of contact for their users, including support, issue collection, and transaction follow-up.</p>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="What should we do if a user transfers less crypto than required?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">What should we do if a user transfers less crypto than required?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Do not confirm the payout. Verify the received amount, request additional transfer if applicable, or follow your internal reconciliation process before proceeding.</p>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="What should we do if a user transfers more crypto than required?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">What should we do if a user transfers more crypto than required?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Pause automatic settlement and perform manual review according to your operating policy.</p>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="What should we do if a payout fails?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">What should we do if a payout fails?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Check payout status via API, verify payout details, and retry only when supported by the workflow.</p>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="What should we do if the user entered incorrect bank details?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">What should we do if the user entered incorrect bank details?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Review payout status immediately. If payout has not yet been executed, update details if permitted. If already completed, recovery may not be possible.</p>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="What should we do if blockchain transfer is confirmed but fiat has not arrived?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">What should we do if blockchain transfer is confirmed but fiat has not arrived?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Verify:</p>
+            <ul>
+              <li>Transaction confirmation</li>
+              <li>Payment verification result</li>
+              <li>Payout order status</li>
+              <li>Bank processing status</li>
+            </ul>
+            <p>If unresolved, contact Holdstation Support.</p>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="Who should we contact when technical or settlement issues happen?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">Who should we contact when technical or settlement issues happen?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Please contact <a href="mailto:support@holdstation.com">support@holdstation.com</a> and provide:</p>
+            <ul>
+              <li>Order ID</li>
+              <li>Transaction hash</li>
+              <li>Timestamp</li>
+              <li>Error details</li>
+              <li>Related payout information</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="Does Partner use a prefund model?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">Does Partner use a prefund model?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Partner integrations may operate under a prefunded balance model depending on commercial setup.</p>
+          </div>
+        </article>
+
+        <article class="question-card" data-title="Who controls user experience?">
+          <header class="question-header" tabindex="0" role="button" aria-expanded="false">
+            <h2 class="question-title">Who controls user experience?</h2>
+          </header>
+          <div class="answer" hidden>
+            <p>Partner controls the frontend experience and order orchestration on their own platform while using Holdstation APIs for transaction processing.</p>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

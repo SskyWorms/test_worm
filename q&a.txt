@@ -1,0 +1,83 @@
+Title: Merchant / Partner – What You Need to Know
+
+Q: What is the difference between Merchant and Partner?
+A:
+Merchant uses Holdstation’s provided interface or website to create and manage orders.
+
+Partner integrates directly with Holdstation APIs into their own platform and manages their own user experience.
+
+---
+
+Q: Who performs user KYC?
+A:
+Merchant or Partner is responsible for performing user onboarding and KYC before creating orders through Holdstation.
+
+---
+
+Q: Who communicates with end users?
+A:
+Merchant / Partner remains the primary point of contact for their users, including support, issue collection, and transaction follow-up.
+
+---
+
+Q: What should we do if a user transfers less crypto than required?
+A:
+Do not confirm the payout.
+Verify the received amount, request additional transfer if applicable, or follow your internal reconciliation process before proceeding.
+
+---
+
+Q: What should we do if a user transfers more crypto than required?
+A:
+Pause automatic settlement and perform manual review according to your operating policy.
+
+---
+
+Q: What should we do if a payout fails?
+A:
+Check payout status via API, verify payout details, and retry only when supported by the workflow.
+
+---
+
+Q: What should we do if the user entered incorrect bank details?
+A:
+Review payout status immediately.
+If payout has not yet been executed, update details if permitted.
+If already completed, recovery may not be possible.
+
+---
+
+Q: What should we do if blockchain transfer is confirmed but fiat has not arrived?
+A:
+Verify:
+
+* Transaction confirmation
+* Payment verification result
+* Payout order status
+* Bank processing status
+
+If unresolved, contact Holdstation Support.
+
+---
+
+Q: Who should we contact when technical or settlement issues happen?
+A:
+Please contact [support@holdstation.com](mailto:support@holdstation.com) and provide:
+
+* Order ID
+* Transaction hash
+* Timestamp
+* Error details
+* Related payout information
+
+---
+
+Q: Does Partner use a prefund model?
+A:
+Partner integrations may operate under a prefunded balance model depending on commercial setup.
+
+---
+
+Q: Who controls user experience?
+A:
+Partner controls the frontend experience and order orchestration on their own platform while using Holdstation APIs for transaction processing.
